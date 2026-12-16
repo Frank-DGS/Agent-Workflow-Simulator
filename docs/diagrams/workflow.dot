@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad=.22, nodesep=.38, ranksep=.42, fontname="Noto Sans CJK SC", fontcolor="#173653", fontsize=18]
+  node [shape=box, style="rounded,filled", fillcolor="#e1f3f1", color="#138479", fontname="Noto Sans CJK SC", fontcolor="#193d4c", margin=".16,.12", fontsize=15]
+  edge [color="#567488", penwidth=1.6, arrowsize=.75]
+  subgraph cluster_s {
+    label="串行   ·   四跳"; color="#cddce0"; style="rounded"; margin=20
+    P1 [label="Planner",fillcolor="#dfe9fb"]; S1 [label="Search"]; C1 [label="Code"]; D1 [label="Data"]; M1 [label="Summary",fillcolor="#dfe9fb"]
+    P1->S1->C1->D1->M1
+  }
+  subgraph cluster_p {
+    label="并行   ·   每条路径两跳，三路全部返回后汇总"; color="#cddce0"; style="rounded"; margin=20
+    P [label="Planner",fillcolor="#dfe9fb"]; S [label="Search"]; C [label="Code"]; D [label="Data"]; M [label="Summary",fillcolor="#dfe9fb"]
+    J [label="汇合",shape=diamond,style=filled,fillcolor="#fff0dc",color="#d37f30"]
+    P->{S C D}; {S C D}->J; J->M [style=dashed,label=" 0 s ",fontname="Noto Sans CJK SC",fontsize=13]
+  }
+}

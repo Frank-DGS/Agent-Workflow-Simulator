@@ -2,12 +2,20 @@
 
 面向多智能体工具调用工作流的排队网络建模与性能仿真。已完成阶段 1 单节点 E1 和阶段 2 五节点工作流验证。支持串行、Fork-Join、多实例和固定传播时延。阶段 3 已完成工作流比较、瓶颈迁移、整数资源分配和服务分布敏感性实验。全部负载与服务需求为合成输入。
 
-- [研究方案和课程验收](docs/project_plan.md) · [公式推导与统计口径](docs/mathematical_model.md)
-- [E1 结果与偏差复查](docs/experiment_analysis.md) · [开发日志](docs/development_log.md)
+- [公式推导与统计口径](docs/mathematical_model.md)
+- [E1 结果与偏差复查](docs/experiment_analysis.md)
 - [正式结果表](results/exp1/processed/summary.csv) · [单实例](results/exp1/figures/mm1.png) · [三实例](results/exp1/figures/mm3.png) · [误差图](results/exp1/figures/errors.png)
 - [五节点架构与时序](docs/architecture.md) · [阶段 2 验证表](results/workflow_validation/processed/summary.csv)
 
 - [阶段 3 设计](docs/experiment_design.md) · [E2–E5 分析](docs/experiment_analysis.md) · [配对结果](results/study/processed/paired.csv) · [策略评价](results/study/processed/allocation.csv)
+
+## 阶段 4 · 研究报告与交接
+
+[中文报告 PDF](report/report.pdf) · [Markdown 源稿](report/report.md) · [构建说明](report/README.md) · [资料核验](docs/references.md)
+
+组内资料包括[研究方案和课程验收](docs/project_plan.md)、[开发日志](docs/development_log.md)、[汇报指南](docs/presentation_guide.md)与[交接清单](docs/delivery.md)。
+
+完整逐请求轨迹在实验工作区保留，Git 与压缩包中的逐次 CSV 可直接重绘。
 
 ## 安装和测试
 

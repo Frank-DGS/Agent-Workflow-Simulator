@@ -6,3 +6,5 @@ __pycache__/
 
 # Reproducible per-request simulation traces (keep locally)
 /results/*/raw/*.npz
+
+.venv-report/

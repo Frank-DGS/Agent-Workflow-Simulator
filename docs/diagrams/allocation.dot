@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=.2, nodesep=.35, ranksep=.33]
+  node [shape=box, style="rounded,filled", fillcolor="#e1f3f1", color="#138479", fontname="Noto Sans CJK SC", fontcolor="#193d4c", margin=".16,.1", fontsize=15]
+  edge [fontname="Noto Sans CJK SC", fontsize=12, color="#567488", penwidth=1.5, arrowsize=.75]
+  input [label="固定预算、服务均值、目标到达率",fillcolor="#dfe9fb"]
+  rule [label="均分、比例与瓶颈贪心"]
+  grid [label="枚举正整数向量，计算容量上界 B"]
+  stable [label="λ < B ?",shape=diamond,style=filled,fillcolor="#fff0dc",color="#d37f30"]
+  sample [label="稳定向量共享输入，筛选 5 次\n分别最小化均值、P95、P99"]
+  hold [label="冻结候选与启发式方案，合并重复向量", fillcolor="#dfe9fb"]
+  eval [label="稳定方案换新种子评价 20 次\n比较配对时延差与区间"]
+  over [label="不稳定方案单列\n只看有限窗吞吐与积压",fillcolor="#fff0dc",color="#d37f30"]
+  input->{rule grid}; grid->stable; stable->sample [label=" 是"]; skip [label="跳过此向量的时延筛选", fillcolor="#fff0dc", color="#d37f30"]; stable->skip [label=" 否",style=dashed]; {sample rule}->hold; hold->eval; hold->over
+  {rank=same; eval; over}
+}

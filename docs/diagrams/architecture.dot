@@ -1,0 +1,15 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.46, ranksep=.45]
+  node [shape=box, style="rounded,filled", fillcolor="#e1f3f1", color="#138479", fontname="Noto Sans CJK SC", fontcolor="#193d4c", margin=".2,.14", fontsize=16]
+  edge [color="#567488", penwidth=1.6, arrowsize=.75]
+  config [label="YAML 场景配置   ·   到达率、实例数、传播时间与种子", fillcolor="#dfe9fb"]
+  input [label="共享随机输入   ·   父请求到达时刻与五维服务需求"]
+  simpy [label="SimPy 事件引擎\n进程、资源与汇合屏障"]
+  batch [label="按拓扑批量调度\n最小堆与逐行汇合"]
+  check [label="逐请求比对服务时刻", fillcolor="#fff0dc",color="#d37f30"]
+  raw [label="轨迹矩阵与观测窗口\n时间积分、分位数、流量守恒"]
+  ref [label="独立解析基准\n单站、串联、低载极限",fillcolor="#dfe9fb"]
+  report [label="重复级统计   ·   配对区间   ·   实验图表",fillcolor="#dfe9fb"]
+  config->input; input->{simpy batch}; {simpy batch}->check; {simpy batch}->raw; {ref raw}->report
+  {rank=same; check; raw; ref}
+}

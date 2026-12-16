@@ -1,6 +1,6 @@
 # 阶段 3 · 实验设计与复现口径
 
-本阶段延续[数学模型](mathematical_model.md)、[工作流架构](architecture.md)和[阶段 0 方案](project_plan.md)。五类顺序固定为 Planner、Search、Code、Data、Summary，基础服务均值为 (0.2, 0.5, 1, 0.25, 0.5) s。所有数据来自合成输入。试跑和正式参数分别保存于 [pilot3.yaml](../configs/pilot3.yaml)、[study.yaml](../configs/study.yaml)。
+本阶段延续[数学模型](mathematical_model.md)和[工作流架构](architecture.md)。五类顺序固定为 Planner、Search、Code、Data、Summary，基础服务均值为 (0.2, 0.5, 1, 0.25, 0.5) s。所有数据来自合成输入。试跑和正式参数分别保存于 [pilot3.yaml](../configs/pilot3.yaml)、[study.yaml](../configs/study.yaml)。
 
 ## 计算方法和核验边界
 
