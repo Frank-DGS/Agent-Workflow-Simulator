@@ -1,0 +1,30 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "simpy": "4.1.2",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "PyYAML": "6.0.3"
+  },
+  "rng": "PCG64",
+  "workers": 4,
+  "config_sha256": "b770480284805bf6abfc925339eb368ee0d2f57392387944bca06a50a56482bb",
+  "source_sha256": {
+    "experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/analyze.py": "285d58f8db21411b55738a46fcaf7227f4c5368ca215e74da73b6d75499fc45c",
+    "experiments/run.py": "ba1340a5611c43f2ab0bdd74c43e1cccc9f81a8c122de19c33fc91a0d656210b",
+    "experiments/verify.py": "438ba2efaf20b612f83dadf675b9553914b3ae74a2ea9a505006d0d7cfef2ed5",
+    "experiments/workflow_validation.py": "db88a3caf5e520675761bec94f54c22f5f9d6008784add4661c5a12faaaa9658",
+    "simulator/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "simulator/engine.py": "1b90224cec6a578ccb304223c469bc4f4b88c578d432ee6fa63fcfcaea9810a0",
+    "simulator/metrics.py": "3e08dc433e7775d518ac76b3cfba07e6ea9165f3b7406b2957a5a77b4299083e",
+    "simulator/workflow.py": "896be503bc01caf4b5e7b44d76faac391db3150f2adc27085a489a7c7c7966e9",
+    "simulator/workload.py": "601524fc3f63b29e68e34952dcf982a89a276028ef9ffd08769e6b12db29373e",
+    "theory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "theory/queueing.py": "90cdf5f7f2119eb1a39634a38cc3c4d6b79146e36e5248018da3e3dc956487c3",
+    "theory/workflow.py": "46368b6d3fc3d1113aec49b9e914a413dc69abdef5ca76c2a27de1556f6f46ed"
+  }
+}

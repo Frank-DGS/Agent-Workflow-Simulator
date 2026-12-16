@@ -1,0 +1,10 @@
+experiment: workflow_validation
+seed: 202702
+means: [0.2, 0.5, 1.0, 0.25, 0.5]
+warmup: 2000
+observations: 20000
+repetitions: 20
+cases:
+  - {rate: 0.001, servers: [1, 1, 1, 1, 1], delay: 0.0}
+  - {rate: 0.5, servers: [1, 1, 1, 1, 1], delay: 0.0}
+  - {rate: 0.8, servers: [1, 1, 2, 1, 1], delay: 0.02}

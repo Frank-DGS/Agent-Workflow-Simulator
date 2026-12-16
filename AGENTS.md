@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-先读 [研究计划](docs/project_plan.md)，再看最新用户消息、Git 状态与已有开发日志。用户已确认阶段 0 方案，阶段 1 单站验证已完成。下一阶段为串联与 Fork-Join，先检查 [E1 结果](docs/experiment_analysis.md)。不要把计划中的接口、实验参数或预测值写成已实现、已运行的结果。
+先读 [研究计划](docs/project_plan.md)，再看最新用户消息、Git 状态与已有开发日志。用户已确认阶段 0 方案，阶段 1、2 已完成。下一阶段为 E2–E4 性能分析与资源优化，先检查[验证结果](docs/experiment_analysis.md)和[架构](docs/architecture.md)。不要把计划中的接口、实验参数或预测值写成已实现、已运行的结果。
 
 ## 项目边界
 

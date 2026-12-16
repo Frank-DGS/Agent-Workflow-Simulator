@@ -2,7 +2,7 @@
 
 Queueing Network Modeling and Performance Simulation for Multi-Agent Tool-Calling Workflows
 
-**阶段 0 方案已确认，阶段 1 已完成。** 以下为原始设计与阶段 0 记录，保留拟议参数供对照。E1 实际样本量、精度与复查见[实验分析](experiment_analysis.md)，后续进展见[开发日志](development_log.md)。
+**阶段 0 方案已确认，阶段 1、2 已完成。** 以下为原始设计与阶段 0 记录，保留拟议参数供对照。E1 实际样本量、精度与复查见[实验分析](experiment_analysis.md)，后续进展见[开发日志](development_log.md)。
 
 ## 1. 课程验收与选题边界
 

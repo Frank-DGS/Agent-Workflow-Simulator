@@ -103,6 +103,12 @@ def analyze(folder):
     raw = folder / "raw"
     runs = pd.read_csv(raw / "runs.csv", float_precision="round_trip")
     config = yaml.safe_load((folder / "config.yaml").read_text())
+    if config["experiment"] == "workflow_validation":
+        from experiments.workflow_validation import summarize as network_summary
+        processed = folder / "processed"
+        processed.mkdir(exist_ok=True)
+        network_summary(config, runs).to_csv(processed / "summary.csv", index=False)
+        return
     expected = [(s, c, mu, rho, r, cfg["seed"]) for cfg, _, s, c, mu, rho, r in jobs(config, raw)]
     keys = ["scenario", "servers", "mu", "rho", "rep", "seed"]
     if sorted(runs[keys].itertuples(index=False, name=None)) != sorted(expected):

@@ -1,4 +1,4 @@
-"""Run an E1 grid with reproducible, process-independent random streams."""
+"""Run an experiment grid with reproducible, process-independent random streams."""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
@@ -72,7 +72,13 @@ def run(config_path, output, workers):
     source = config_path.read_bytes()
     config = yaml.safe_load(source)
     raw = output / "raw"
-    tasks = list(jobs(config, raw))
+    if config["experiment"] == "workflow_validation":
+        from experiments import workflow_validation as workflow
+        tasks = list(workflow.jobs(config, raw))
+        worker = workflow.run_one
+    else:
+        tasks = list(jobs(config, raw))
+        worker = run_one
     output.mkdir(parents=True, exist_ok=False)
     raw.mkdir()
     (output / "config.yaml").write_bytes(source)
@@ -88,7 +94,7 @@ def run(config_path, output, workers):
                                    for p in sorted(files)})
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2))
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        runs = pd.DataFrame(pool.map(run_one, tasks))
+        runs = pd.DataFrame(pool.map(worker, tasks))
     runs.to_csv(raw / "runs.csv", index=False)
     print(f"{len(runs)} runs, {runs.arrivals.sum()} measured requests in {output}")
 

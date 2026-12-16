@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 
 from simulator.engine import Trace
 from simulator.metrics import measure
@@ -19,6 +20,10 @@ def verify(folder):
     if manifest["config_sha256"] != sha256((folder / "config.yaml").read_bytes()).hexdigest():
         raise ValueError("configuration digest mismatch")
     runs = pd.read_csv(folder / "raw/runs.csv", float_precision="round_trip")
+    config = yaml.safe_load((folder / "config.yaml").read_text())
+    if config["experiment"] == "workflow_validation":
+        from experiments.workflow_validation import verify as verify_network
+        return verify_network(folder, config, runs)
     total = 0
     for row in runs.itertuples():
         end = row.end + (row.begin if pd.notna(getattr(row, "later_queue", None)) else 0)

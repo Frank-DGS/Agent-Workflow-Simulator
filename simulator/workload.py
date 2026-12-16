@@ -21,3 +21,20 @@ def poisson_workload(rate, mu, end, seed_key):
         clock = times[-1]
     times = np.concatenate(chunks)
     return times, service.exponential(1 / mu, size=len(times))
+
+
+def workflow_requests(rate, means, seed_key):
+    """Infinite Poisson stream. One independent exponential stream per node."""
+    if len(means) != 5 or not all(0 < x < math.inf for x in (rate, *means)):
+        raise ValueError("expected a positive rate and five positive service means")
+    arrivals, *service = [
+        np.random.default_rng(np.random.SeedSequence([*seed_key, stream]))
+        for stream in range(6)
+    ]
+    clock = 0.
+    while True:
+        times = clock + arrivals.exponential(1/rate, size=4096).cumsum()
+        work = np.column_stack([rng.exponential(m, size=4096)
+                                for rng, m in zip(service, means)])
+        yield from zip(times, work)
+        clock = times[-1]
