@@ -13,6 +13,8 @@
 
 [中文报告 PDF](report/report.pdf) · [Markdown 源稿](report/report.md) · [构建说明](report/README.md) · [资料核验](docs/references.md)
 
+下载压缩包　[课程提交包（学号-姓名.zip）](packages/学号-姓名.zip) · [组员交接包](packages/Agent-Workflow-Simulator-handoff.zip)
+
 组内资料包括[研究方案和课程验收](docs/project_plan.md)、[开发日志](docs/development_log.md)、[汇报指南](docs/presentation_guide.md)与[交接清单](docs/delivery.md)。
 
 完整逐请求轨迹在实验工作区保留，Git 与压缩包中的逐次 CSV 可直接重绘。

@@ -1,26 +1,48 @@
-#set page(paper: "a4", margin: (x: 23mm, top: 23mm, bottom: 22mm),
+#let serif = ("Liberation Serif", "Noto Serif CJK SC")
+#let heading-font = ("Liberation Serif", "Noto Sans CJK SC")
+#set text(font: serif, lang: "zh", size: 12pt, fill: black)
+#set page(
+  paper: "a4", margin: (x: 25mm, y: 25mm),
   header: [
-    #set text(font: "Noto Sans CJK SC", size: 8.3pt, fill: rgb("245766"))
-    通信网理论基础　｜　研究报告 #h(1fr) AGENT WORKFLOW SIMULATOR
-    #v(1pt)
-    #line(length: 100%, stroke: 0.6pt + rgb("9fbec3"))
+    #set text(size: 9pt)
+    #align(center)[通信网理论基础（研）课程研究报告]
+    #v(2pt)
+    #line(length: 100%, stroke: 0.5pt + black)
   ],
-  footer: context [
-    #set text(font: "Noto Sans CJK SC", size: 8.5pt, fill: rgb("40616b"))
-    排队网络建模与性能仿真 #h(1fr) #counter(page).display("01") / #counter(page).final().first()
-  ])
-#set text(font: ("Libertinus Serif","Noto Serif CJK SC"), lang: "zh", size: 11.8pt, fill: rgb("182936"))
-#set par(justify: true, leading: 0.71em, spacing: 0.9em)
+  footer: context align(center, text(size: 10.5pt, counter(page).display("1"))),
+)
+#set par(justify: true, first-line-indent: (amount: 2em, all: true),
+         leading: 11.25pt, spacing: 11.25pt)
 #set heading(numbering: none)
-#show heading: set text(font: "Noto Sans CJK SC", fill: rgb("144658"))
-#show heading.where(level:1): it => block(width:100%, above: 0.5em, below: 1.4em)[
-  #set text(size: 20pt, weight:"bold")
-  #align(center)[面向多智能体工具调用工作流的\ 排队网络建模与性能仿真]
+#show heading: set text(font: heading-font, weight: "bold")
+#show heading: set par(first-line-indent: 0pt, justify: false)
+#show heading.where(level: 1): it => block(width: 100%, below: 16pt)[
+  #set text(size: 22pt)
+  #set par(leading: 8pt)
+  #align(center, it.body)
 ]
-#show heading.where(level:2): set text(size: 15.5pt)
-#show heading.where(level:3): set text(size: 12.5pt)
-#show link: set text(fill: rgb("056f77"))
+#show heading.where(level: 2): set text(size: 16pt)
+#show heading.where(level: 3): set text(size: 14pt)
+#show heading.where(level: 2): set block(above: 14pt, below: 10pt)
+#show heading.where(level: 3): set block(above: 12pt, below: 8pt)
+#show math.equation.where(block: true): set block(above: 8pt, below: 8pt)
+#show link: set text(fill: black)
 #set figure(numbering: none, gap: 6pt)
-#show figure.caption: set text(font:"Noto Sans CJK SC", size: 9pt, fill: rgb("285568"))
-#set table(stroke: (x: none, y: 0.4pt + rgb("aac1c6")), fill: (_,y)=>if y==0 {rgb("e3eff1")})
-#show table: set text(size: 9pt, font:"Noto Sans CJK SC")
+#show figure: set par(first-line-indent: 0pt, leading: 5pt, justify: false)
+#show figure.caption: set text(size: 10.5pt)
+#show figure.where(kind: table): set figure.caption(position: top)
+#set table(stroke: (x, y) => (
+  top: if y == 0 { 1pt } else if y == 1 { 0.5pt },
+))
+#show table: set text(size: 10.5pt)
+#show table.cell.where(y: 0): set text(weight: "bold")
+#let abstract-line(body) = block(width: 100%)[
+  #set par(first-line-indent: 0pt)
+  #show strong: set text(font: heading-font)
+  #body
+]
+#let reference(label, body) = block(width: 100%, above: 7pt, below: 7pt)[
+  #set text(size: 10.5pt)
+  #set par(first-line-indent: 0pt, leading: 8pt, justify: false)
+  #grid(columns: (1.8em, 1fr), label, body)
+]

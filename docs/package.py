@@ -14,7 +14,9 @@ TEAM_ONLY = {
 
 def package(output: Path) -> None:
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
-    files = sorted(filter(None, paths.decode().split("\0")))
+    # Avoid embedding earlier releases or reading the output while writing it.
+    files = sorted(path for path in paths.decode().split("\0")
+                   if path and not path.lower().endswith(".zip"))
     if any(name.endswith(".npz") for name in files):
         raise ValueError("Unexpected tracked trace files")
     output.mkdir(parents=True, exist_ok=True)
@@ -24,10 +26,12 @@ def package(output: Path) -> None:
             for path in files:
                 if course and path in TEAM_ONLY:
                     continue
-                if course and path == "README.md":
+                if path == "README.md":
                     lines = (ROOT / path).read_text(encoding="utf-8").splitlines(True)
                     archive.writestr(path, "".join(
-                        line for line in lines if not line.startswith("组内资料包括")
+                        line for line in lines
+                        if not line.startswith("下载压缩包")
+                        and not (course and line.startswith("组内资料包括"))
                     ))
                 else:
                     archive.write(ROOT / path, path)
