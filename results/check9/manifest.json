@@ -1,0 +1,27 @@
+{
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "packages": {
+    "simpy": "4.1.2",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "PyYAML": "6.0.3"
+  },
+  "rng": "PCG64",
+  "workers": 4,
+  "config_sha256": "6c1b43a837a96b5bab50880dfe3be4286fc0c17b10553974d4b4c1c2abf779c1",
+  "source_sha256": {
+    "experiments/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/analyze.py": "f981a096179b84e579686d2f4cb4f30bee1dcae46e346ea3ac0fc7c64dcaef28",
+    "experiments/run.py": "13f890719bda6b8ea19ec8d75d44f7ea364bec549ab9933d854b492cd34f83ba",
+    "experiments/verify.py": "e11181fc5edc7c289c0f298c89db5edf0fd6210b30685fda7ba5c4e8d8b92547",
+    "simulator/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "simulator/engine.py": "1b90224cec6a578ccb304223c469bc4f4b88c578d432ee6fa63fcfcaea9810a0",
+    "simulator/metrics.py": "51cf190f9e2b7724be3c1ef5001354959d1c265df94c7292708b26c3cdcf56b3",
+    "simulator/workload.py": "aebc6166040c270fd224fb68b4322aa40f750428830e95792a7a164d701bb345",
+    "theory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "theory/queueing.py": "90cdf5f7f2119eb1a39634a38cc3c4d6b79146e36e5248018da3e3dc956487c3"
+  }
+}

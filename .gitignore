@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Reproducible per-request simulation traces (keep locally)
+/results/*/raw/*.npz

@@ -1,0 +1,9 @@
+experiment: exp1
+seed: 20270209
+servers: [3]
+mu: [1]
+rho: [0.5]
+repetitions: 20
+warmup: 8000
+observations: 100000
+double_warmup_from: 0.5
