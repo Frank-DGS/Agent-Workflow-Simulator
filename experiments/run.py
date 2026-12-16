@@ -72,7 +72,9 @@ def run(config_path, output, workers):
     source = config_path.read_bytes()
     config = yaml.safe_load(source)
     raw = output / "raw"
-    if config["experiment"] == "workflow_validation":
+    if config["experiment"] == "study":
+        from experiments.study import study
+    elif config["experiment"] == "workflow_validation":
         from experiments import workflow_validation as workflow
         tasks = list(workflow.jobs(config, raw))
         worker = workflow.run_one
@@ -94,6 +96,11 @@ def run(config_path, output, workers):
                                    for p in sorted(files)})
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2))
     with ProcessPoolExecutor(max_workers=workers) as pool:
+        if config["experiment"] == "study":
+            runs = study(pool, config, raw)
+            runs.to_csv(raw / "runs.csv", index=False)
+            print(f"{runs.trace.nunique()} runs in {output}")
+            return
         runs = pd.DataFrame(pool.map(worker, tasks))
     runs.to_csv(raw / "runs.csv", index=False)
     print(f"{len(runs)} runs, {runs.arrivals.sum()} measured requests in {output}")

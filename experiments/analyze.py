@@ -103,6 +103,9 @@ def analyze(folder):
     raw = folder / "raw"
     runs = pd.read_csv(raw / "runs.csv", float_precision="round_trip")
     config = yaml.safe_load((folder / "config.yaml").read_text())
+    if config["experiment"] == "study":
+        from experiments import study_analysis
+        return study_analysis.analyze(folder, config, runs)
     if config["experiment"] == "workflow_validation":
         from experiments.workflow_validation import summarize as network_summary
         processed = folder / "processed"

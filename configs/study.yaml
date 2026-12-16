@@ -1,0 +1,30 @@
+experiment: study
+pilot: false
+means: [0.2, 0.5, 1., 0.25, 0.5]
+seeds: {pilot: 202611, search: 202612, evaluation: 202701}
+repetitions: {pilot: 5, search: 5, evaluation: 20}
+windows:
+  - [0.75, 4000, 20000]
+  - [0.85, 5000, 40000]
+  - [0.92, 8000, 100000]
+  - [1, 16000, 240000]
+allocation_window: [5000, 40000]
+tail_window: [12000, 160000]
+search_window: [2000, 5000]
+snapshots: [1000, 5000, 10000]
+e2_rates: [0.01, 0.2, 0.5, 0.8, 0.9, 0.95]
+delays: [0., 0.02]
+code_counts: [1, 3]
+load_ratios: [0.5, 0.8, 0.95, 1., 1.1, 1.3]
+absolute_rates: [0.9, 1.5]
+allocation_cases:
+  - [serial, 0.8, 10, false]
+  - [serial, 1.6, 10, false]
+  - [serial, 2.4, 10, false]
+  - [parallel, 0.8, 10, false]
+  - [parallel, 1.6, 10, false]
+  - [parallel, 2.4, 10, false]
+  - [parallel, 1.6, 8, false]
+  - [parallel, 1.6, 10, true]
+sensitivity_rates: [0.5, 0.8]
+services: [exponential, constant, lognormal1, lognormal2]

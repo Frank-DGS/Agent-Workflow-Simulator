@@ -1,11 +1,13 @@
 # Agent Workflow Simulator
 
-面向多智能体工具调用工作流的排队网络建模与性能仿真。已完成阶段 1 单节点 E1 和阶段 2 五节点工作流验证。支持串行、Fork-Join、多实例和固定传播时延。系统性的性能比较和资源分配留到阶段 3。
+面向多智能体工具调用工作流的排队网络建模与性能仿真。已完成阶段 1 单节点 E1 和阶段 2 五节点工作流验证。支持串行、Fork-Join、多实例和固定传播时延。阶段 3 已完成工作流比较、瓶颈迁移、整数资源分配和服务分布敏感性实验。全部负载与服务需求为合成输入。
 
 - [研究方案和课程验收](docs/project_plan.md) · [公式推导与统计口径](docs/mathematical_model.md)
 - [E1 结果与偏差复查](docs/experiment_analysis.md) · [开发日志](docs/development_log.md)
 - [正式结果表](results/exp1/processed/summary.csv) · [单实例](results/exp1/figures/mm1.png) · [三实例](results/exp1/figures/mm3.png) · [误差图](results/exp1/figures/errors.png)
 - [五节点架构与时序](docs/architecture.md) · [阶段 2 验证表](results/workflow_validation/processed/summary.csv)
+
+- [阶段 3 设计](docs/experiment_design.md) · [E2–E5 分析](docs/experiment_analysis.md) · [配对结果](results/study/processed/paired.csv) · [策略评价](results/study/processed/allocation.csv)
 
 ## 安装和测试
 
@@ -20,7 +22,28 @@ python -m pip check
 python -m pytest -q
 ~~~
 
-## 复现实验
+## 阶段 3 · 查看与复现实验
+
+仓库已有完整的逐次指标、配置、筛选结果和汇总表。只重绘 E2–E5 时，在安装依赖后执行 python -m experiments.analyze results/study，无需 NPZ。生成 [E2 工作流](results/study/figures/e2_workflow.png)、[E3 瓶颈](results/study/figures/e3_migration.png)、[E4 分配](results/study/figures/e4_allocation.png)、[E5 敏感性](results/study/figures/e5_variance.png) 的 PNG 与 PDF。
+
+从头运行请使用新目录，预留至少 15 GiB 空间。四个进程在当前 Linux 环境中完成试跑约 11 秒，完成正式仿真与筛选约 149 秒，分析和验证另计。
+
+~~~bash
+python -m experiments.run --config configs/pilot3.yaml --output results/replay_pilot3 --workers 4
+python -m experiments.analyze results/replay_pilot3
+python -m experiments.verify results/replay_pilot3
+
+python -m experiments.run --config configs/study.yaml --output results/replay_study --workers 4
+python -m experiments.analyze results/replay_study
+python -m experiments.verify results/replay_study
+python -m experiments.spot_check results/replay_study --workers 4
+~~~
+
+- simulator/batch.py 按拓扑批量计算 FCFS 事件，simulator/allocation.py 提供四类资源分配算法。experiments/study.py 编排独立筛选与评价，study_analysis.py 计算区间，study_figures.py 绘制本设计的四组图，spot_check.py 用阶段 2 SimPy 引擎作独立重放。更改场景次序或删减实验组时应同步调整依赖固定 case 编号的图表。
+- raw/runs.csv 使用 phase 区分试跑、筛选和独立评价。过载轨迹每个时间点一行，统计运行次数按 trace 去重。每个 NPZ 存一维 arrival、五列 demand 与 start，按请求行号对齐。各文件的 SHA-256 在逐次 CSV 中，NPZ 只在运行机器保存。verify 需要原始文件，会检查摘要、种子、重复、流量平衡和指标边界。spot_check 会在 processed 目录生成 SimPy 时序复核表。
+- raw/candidates.csv 含所有整数配置、稳定性和筛选得分，raw/choices.csv 含所选向量与算法耗时。processed/steady.csv 和 transient.csv 分别保存稳态与有限窗统计；paired.csv 保存拓扑配对差值和加速比；allocation.csv 保存策略与独立评价的映射。运行耗时 seconds 会随机器变化。详细列定义见[实验设计](docs/experiment_design.md)。
+
+## 阶段 1 · 复现实验
 
 ~~~bash
 # 先试跑 16 组 × 5 次
