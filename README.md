@@ -11,7 +11,7 @@
 
 ## 阶段 4 · 研究报告与交接
 
-[中文报告 PDF](report/report.pdf) · [Markdown 源稿](report/report.md) · [构建说明](report/README.md) · [资料核验](docs/references.md)
+[中文报告 PDF](report/report.pdf) · [Word DOC](report/report.doc) · [Word DOCX](report/report.docx) · [Markdown 源稿](report/report.md) · [构建说明](report/README.md) · [资料核验](docs/references.md)
 
 下载压缩包　[课程提交包（学号-姓名.zip）](packages/学号-姓名.zip) · [组员交接包](packages/Agent-Workflow-Simulator-handoff.zip)
 

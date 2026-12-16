@@ -1,2 +1,4 @@
 *.pdf binary
 *.zip binary
+*.doc binary
+*.docx binary
